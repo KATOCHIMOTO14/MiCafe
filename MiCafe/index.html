@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <link rel="icon" href="logo.png" type="image/png">    <title>MiCafe</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #39c5bb, #00b7ce);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header > div {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Секции */
+        section {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        section:nth-child(even) {
+            background-color: white;
+            border-radius: 10px;
+            margin: 1rem auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        h1, h2, h3 {
+            color: #2a2a3c;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            background: linear-gradient(to right, #39c5bb, #ff8da1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 3px solid #39c5bb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+            color: #00b7ce;
+        }
+        
+        /* Главная */
+        #home {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+        
+        #home p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1rem auto 2rem;
+            color: #555;
+        }
+        
+        /* Кнопки */
+        a[href="#reservation"], button[type="submit"], button {
+            display: inline-block;
+            background: linear-gradient(to right, #39c5bb, #00b7ce);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(57, 197, 187, 0.3);
+        }
+        
+        button:hover, a[href="#reservation"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(57, 197, 187, 0.4);
+        }
+        
+        /* Меню и товары - сетка */
+        #menu > div, #products > div {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        #menu > div > div, #products > div > div {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 2px solid #f0f0f0;
+        }
+        
+        #menu > div > div:hover, #products > div > div:hover {
+            transform: translateY(-5px);
+            border-color: #39c5bb;
+        }
+        
+        #menu p:nth-of-type(2), #products p:nth-of-type(2) {
+            color: #ff8da1;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Формы */
+        form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        form > div {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2a2a3c;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #39c5bb;
+        }
+        
+        /* О нас и контакты - два столбца */
+        #about, #contact {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            #about, #contact {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Кнопки в товарах */
+        #products button {
+            margin-top: 1rem;
+            background: linear-gradient(to right, #ff8da1, #c06cff);
+            width: 100%;
+        }
+        
+        /* Подвал */
+        footer {
+            background: #2a2a3c;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+            color: #ddd;
+        }
+        
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #39c5bb;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header > div {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            #menu > div, #products > div {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div>
+            <a href="#home">MiCafe</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#menu">Меню</a></li>
+                    <li><a href="#reservation">Заказать столик</a></li>
+                    <li><a href="#products">Товары</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главная страница -->
+    <section id="home">
+        <h1>MiCafe - Кафе</h1>
+        <p>Добро пожаловать в уникальное кафе для поклонников японской культуры!</p>
+        <a href="#reservation">Забронировать столик</a>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu">
+        <h2>Наше меню</h2>
+        <div>
+            <div>
+                <img src="picture_f158505c6d3841b58ded8aa2ac4c33f9.png" 
+                style="width: 100%; height: 350px; object-fit: cover; border-radius: 30px; margin-bottom: 30px;">                
+                <h3>Бирюзовый латте "Голос Мику"</h3>
+                <p>320 ₽</p>
+            </div>
+            <div>
+                <h3>Пончики "Двойные хвостики"</h3>
+                <p>Пончики с розовой и голубой глазурью</p>
+                <p>180 ₽</p>
+            </div>
+            <div>
+                <h3>Десерт "Хатсуне"</h3>
+                <p>Нежный чизкейк с ягодным соусом</p>
+                <p>350 ₽</p>
+            </div>
+            <div>
+                <h3>Пицца "Вокалоид"</h3>
+                <p>Пицца с моцареллой, томатами и соусом песто</p>
+                <p>450 ₽</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Бронирование столика -->
+    <section id="reservation">
+        <h2>Заказать столик</h2>
+        <form id="bookingForm">
+            <div>
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required placeholder="Ваше имя">
+            </div>
+            
+            <div>
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 (999) 123-45-67">
+            </div>
+            
+            <div>
+                <label for="date">Дата:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            
+            <div>
+                <label for="time">Время:</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+            
+            <div>
+                <label for="guests">Количество гостей:</label>
+                <select id="guests" name="guests" required>
+                    <option value="">Выберите количество</option>
+                    <option value="1">1 человек</option>
+                    <option value="2">2 человека</option>
+                    <option value="3">3 человека</option>
+                    <option value="4">4 человека</option>
+                    <option value="5+">5 и более</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="comments">Комментарии:</label>
+                <textarea id="comments" name="comments" rows="3" placeholder="Особые пожелания..."></textarea>
+            </div>
+            
+            <button type="submit">Забронировать</button>
+        </form>
+    </section>
+
+    <!-- Товары кафе -->
+    <section id="products">
+        <h2>Товары MiCafe</h2>
+        <div>
+            <div>
+                <h3>Фигурка</h3>
+                <p>Коллекционная фигурка, 25 см, в концертном образе</p>
+                <p>3 500 ₽</p>
+                <button class="buy-btn">Купить</button>
+            </div>
+            
+            <div>
+                <h3>Кружка "Miku Day"</h3>
+                <p>Керамическая кружка, 350 мл, с фирменным дизайном</p>
+                <p>850 ₽</p>
+                <button class="buy-btn">Купить</button>
+            </div>
+            
+            <div>
+                <h3>Футболка "MiCafe"</h3>
+                <p>Хлопковая футболка с принтом, все размеры</p>
+                <p>1 200 ₽</p>
+                <button class="buy-btn">Купить</button>
+            </div>
+            
+            <div>
+                <h3>Брелок "Нотка Мику"</h3>
+                <p>Металлический брелок с символикой Хатсуне Мику</p>
+                <p>450 ₽</p>
+                <button class="buy-btn">Купить</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about">
+        <div>
+            <h2>О нашем кафе</h2>
+            <p><strong>MiCafe</strong> открылся в 2020 году как первое в Москве тематическое кафе, посвященное Хатсуне Мику и культуре вокалоидов.</p>
+            <p>Наша миссия - создать пространство, где фанаты могут собираться, общаться и наслаждаться атмосферой, наполненной духом японской поп-культуры.</p>
+            <p>Мы регулярно проводим тематические мероприятия:</p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li>Косплей-вечера по пятницам</li>
+                <li>Просмотры аниме-новинок</li>
+                <li>Творческие мастер-классы</li>
+                <li>Турниры по настольным играм</li>
+            </ul>
+        </div>
+        
+        <div>
+            <h3>Почему выбирают нас?</h3>
+            <p>✓ Уникальная тематика Хатсуне Мику</p>
+            <p>✓ Качественные блюда и напитки</p>
+            <p>✓ Эксклюзивный мерч и сувениры</p>
+            <p>✓ Дружелюбное сообщество фанатов</p>
+            <p>✓ Удобное расположение в центре</p>
+            <p>✓ Регулярные мероприятия и акции</p>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <div>
+            <h2>Контакты</h2>
+            <h3>Наши контакты</h3>
+            <p>📍 Адрес: ул. Анимешная, д. 39, Санкт-Петербург</p>
+            <p>📞 Телефон: +7 (999) 123-45-67</p>
+            <p>✉️ Email: info@micafe.ru</p>
+            <p>🕒 Часы работы:</p>
+            <p>Пн-Чт: 10:00-23:00</p>
+            <p>Пт-Вс: 10:00-02:00</p>
+        </div>
+        
+        <div>
+            <h3>Форма обратной связи</h3>
+            <form id="contactForm">
+                <div>
+                    <label for="contactName">Ваше имя:</label>
+                    <input type="text" id="contactName" name="contactName" required placeholder="Ваше имя">
+                </div>
+                
+                <div>
+                    <label for="contactEmail">Email:</label>
+                    <input type="email" id="contactEmail" name="contactEmail" required placeholder="example@mail.ru">
+                </div>
+                
+                <div>
+                    <label for="message">Сообщение:</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Ваше сообщение..."></textarea>
+                </div>
+                
+                <button type="submit">Отправить сообщение</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div>
+            <p>© 2023 MiCafe. Все права защищены.</p>
+            <p>ул. Анимешная, д. 39, Санкт-Петербург</p>
+            <p>Телефон: +7 (999) 123-45-67</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #aaa;"></p>
+        </div>
+    </footer>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Показать уведомление
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification show';
+            
+            if (type === 'error') {
+                notification.style.background = '#ff6b6b';
+            } else if (type === 'warning') {
+                notification.style.background = '#ffd166';
+                notification.style.color = '#333';
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Обработка формы бронирования
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            
+            if (!name || !phone || !date || !time || !guests) {
+                showNotification('Пожалуйста, заполните все обязательные поля!', 'error');
+                return;
+            }
+            
+            // Форматирование даты
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('ru-RU', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            showNotification(`Спасибо, ${name}! Ваш столик на ${formattedDate} в ${time} для ${guests} гостей забронирован. Мы свяжемся с вами по номеру ${phone} для подтверждения.`);
+            
+            // Сброс формы
+            this.reset();
+            
+            // Установка минимальной даты обратно
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+        });
+        
+        // Обработка формы контактов
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !message) {
+                showNotification('Пожалуйста, заполните все поля формы!', 'error');
+                return;
+            }
+            
+            // Простая валидация email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showNotification('Пожалуйста, введите корректный email адрес!', 'error');
+                return;
+            }
+            
+            showNotification(`Спасибо, ${name}! Ваше сообщение отправлено. Мы ответим на ${email} в ближайшее время.`);
+            
+            // Сброс формы
+            this.reset();
+        });
+        
+        // Обработка кнопок "Купить" в товарах
+        document.querySelectorAll('.buy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.parentElement;
+                const productName = productCard.querySelector('h3').textContent;
+                const productPrice = productCard.querySelector('p:nth-of-type(2)').textContent;
+                
+                showNotification(`Товар "${productName}" добавлен в корзину. ${productPrice}`);
+                
+                // Анимация кнопки
+                this.textContent = 'Добавлено!';
+                this.style.background = '#4CAF50';
+                
+                setTimeout(() => {
+                    this.textContent = 'Купить';
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+        
+        // Плавная прокрутка к разделам
+        document.querySelectorAll('nav a, a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = href.substring(1);
+                    if (targetId === '') return;
+                    
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Валидация телефона
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value.length === 1 && value !== '7' && value !== '8') {
+                    value = '7' + value;
+                }
+                
+                let formatted = '+7';
+                
+                if (value.length > 1) {
+                    formatted += ' (' + value.substring(1, 4);
+                }
+                if (value.length >= 5) {
+                    formatted += ') ' + value.substring(4, 7);
+                }
+                if (value.length >= 8) {
+                    formatted += '-' + value.substring(7, 9);
+                }
+                if (value.length >= 10) {
+                    formatted += '-' + value.substring(9, 11);
+                }
+                
+                this.value = formatted;
+            }
+        });
+        
+        // Установка минимальной даты для бронирования (сегодня)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+        
+        // Установка разумных значений по умолчанию для времени
+        document.getElementById('date').addEventListener('change', function() {
+            const selectedDate = new Date(this.value);
+            const today = new Date();
+            
+            // Если выбрана сегодняшняя дата, установить время не раньше текущего + 1 час
+            if (selectedDate.toDateString() === today.toDateString()) {
+                const now = new Date();
+                const nextHour = now.getHours() + 1;
+                document.getElementById('time').min = `${nextHour.toString().padStart(2, '0')}:00`;
+            } else {
+                document.getElementById('time').removeAttribute('min');
+            }
+        });
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('Добро пожаловать в MiCafe! 🎵', 'success');
+        });
+    </script>
+</body>
+</html>
